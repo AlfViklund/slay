@@ -70,8 +70,8 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1784823795.0489583,
-    "ast_hash": "a34a16f715de77c89e1e9501ea41a4fd",
+    "mtime": 1784824189.5333753,
+    "ast_hash": "038506560694c271bfc70035d2cdaca6",
     "semantic_hash": ""
   },
   "src/components/auth/AccountConversionModal.tsx": {
@@ -135,13 +135,13 @@
     "semantic_hash": ""
   },
   "test-results/.last-run.json": {
-    "mtime": 1784824002.7313159,
+    "mtime": 1784824297.9702873,
     "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
     "semantic_hash": ""
   },
   "tests/e2e-multiplayer.spec.ts": {
-    "mtime": 1784823963.1004257,
-    "ast_hash": "8c8e9db3a5a04fa07e6cef8da5b8bce6",
+    "mtime": 1784824258.1286035,
+    "ast_hash": "e3b2a69d423392e796f0a39d3d6a472f",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -225,43 +225,43 @@
     "semantic_hash": ""
   },
   "tests/screenshots/01_host_lobby_created.png": {
-    "mtime": 1784823977.433654,
-    "ast_hash": "83b573a1dad795a1da955862b47f9df1",
+    "mtime": 1784824273.765016,
+    "ast_hash": "c1b14bf28b7389158680638eecd7046b",
     "semantic_hash": ""
   },
   "tests/screenshots/02_player2_joined_lobby.png": {
-    "mtime": 1784823981.11167,
-    "ast_hash": "6ec1c1b8b6b4777509fe2a5f13ed1639",
+    "mtime": 1784824278.0890837,
+    "ast_hash": "42ec88e900a93683df3ee770795b8346",
     "semantic_hash": ""
   },
   "tests/screenshots/03_quantum_maze_host.png": {
-    "mtime": 1784823986.3857234,
-    "ast_hash": "feae47b63513ea36c6cf26545c6c7670",
+    "mtime": 1784824283.2644653,
+    "ast_hash": "5c0f142df5e595a32db4a36e4321e500",
     "semantic_hash": ""
   },
   "tests/screenshots/04_quantum_maze_player2.png": {
-    "mtime": 1784823986.516218,
-    "ast_hash": "a276e648e4e54acd6c4b5ca05faa8aee",
+    "mtime": 1784824283.5183558,
+    "ast_hash": "0396637e00c268524a4199501b077579",
     "semantic_hash": ""
   },
   "tests/screenshots/05_orbital_syndicate_host.png": {
-    "mtime": 1784823993.9589214,
-    "ast_hash": "c4bb11716adde792693da7fb7f936c32",
+    "mtime": 1784824290.4113507,
+    "ast_hash": "9f116fc85a752f9da144ade169a72273",
     "semantic_hash": ""
   },
   "tests/screenshots/06_orbital_syndicate_player2.png": {
-    "mtime": 1784823994.097838,
-    "ast_hash": "1d9116c438a3f847ed694cd15827777f",
+    "mtime": 1784824290.5802205,
+    "ast_hash": "b8234d8c717641f1803082d33719bdde",
     "semantic_hash": ""
   },
   "tests/screenshots/07_synchronous_alchemy_host.png": {
-    "mtime": 1784824001.9837136,
-    "ast_hash": "5adeffec94e81f247c1cddb6be515466",
+    "mtime": 1784824297.4203904,
+    "ast_hash": "a50f6e2a8bde33c275e92bb76489f316",
     "semantic_hash": ""
   },
   "tests/screenshots/08_synchronous_alchemy_player2.png": {
-    "mtime": 1784824002.4220848,
-    "ast_hash": "b00a3a821fe2725928dd39cc67e333bd",
+    "mtime": 1784824297.8765304,
+    "ast_hash": "98a3a43ce245f04b2664dc1d82b7eae1",
     "semantic_hash": ""
   }
 }

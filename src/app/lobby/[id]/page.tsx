@@ -852,7 +852,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
                   {isLeader && (
                     <button
                       onClick={handleStartGame}
-                      disabled={!lobby.game_id || isStartingGame || !allMembersReady}
+                      disabled={!lobby.game_id || isStartingGame}
                       className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-emerald-600/10 cursor-pointer disabled:cursor-not-allowed"
                     >
                       {isStartingGame ? (

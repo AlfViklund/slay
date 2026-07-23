@@ -219,10 +219,10 @@ function renderIngredientSelector() {
     const card = document.createElement("button");
     card.type = "button";
     card.id = `ing-card-${ingKey}`;
-    card.className = `flex-1 py-4 px-3 rounded-xl border-2 flex flex-col items-center justify-center transition-all duration-150 ${ing.color} ${selectedIngredient === ingKey ? 'ring-4 ring-offset-2 ring-purple-500 scale-105' : 'border-slate-800 opacity-80'}`;
+    card.className = `flex-1 py-1.5 sm:py-3.5 px-2 sm:px-3 rounded-lg sm:rounded-xl border-2 flex flex-col items-center justify-center transition-all duration-150 ${ing.color} ${selectedIngredient === ingKey ? 'ring-2 sm:ring-4 ring-purple-500 scale-105' : 'border-slate-800 opacity-80'}`;
     card.innerHTML = `
-      <span class="text-3xl mb-1">${ing.emoji}</span>
-      <span class="text-xs font-bold uppercase tracking-wider">${ing.name}</span>
+      <span class="text-lg sm:text-3xl mb-0.5 sm:mb-1">${ing.emoji}</span>
+      <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider">${ing.name}</span>
     `;
 
     card.addEventListener("click", () => {
@@ -291,18 +291,18 @@ function visualizeDropSlot(playerNum, ingredient) {
   const ingInfo = INGREDIENTS[ingredient] || { name: ingredient, emoji: "🔮" };
   
   slotVisual.innerHTML = `
-    <span class="text-3xl animate-bounce">${ingInfo.emoji}</span>
-    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 mt-1">${ingInfo.name}</span>
-    <div class="absolute inset-0 bg-purple-500/20 border-2 border-purple-500 rounded-2xl animate-ping opacity-60"></div>
+    <span class="text-xl sm:text-3xl animate-bounce">${ingInfo.emoji}</span>
+    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-300 mt-0.5 sm:mt-1">${ingInfo.name}</span>
+    <div class="absolute inset-0 bg-purple-500/20 border-2 border-purple-500 rounded-xl sm:rounded-2xl animate-ping opacity-60"></div>
   `;
-  slotVisual.className = "w-20 h-20 rounded-2xl border-2 border-purple-500 bg-slate-900 flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300";
+  slotVisual.className = "w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl border-2 border-purple-500 bg-slate-900 flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300";
 }
 
 // Clear drop slots back to empty state
 function clearDropSlots() {
   [elSlotP1Visual, elSlotP2Visual].forEach(slot => {
-    slot.innerHTML = `<span class="text-3xl filter grayscale opacity-40">🪹</span>`;
-    slot.className = "w-20 h-20 rounded-2xl border-2 border-dashed border-slate-700 bg-slate-900/40 flex flex-col items-center justify-center transition-all duration-300 relative overflow-hidden group";
+    slot.innerHTML = `<span class="text-xl sm:text-3xl filter grayscale opacity-40">🪹</span>`;
+    slot.className = "w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl border-2 border-dashed border-slate-700 bg-slate-900/40 flex flex-col items-center justify-center transition-all duration-300 relative overflow-hidden group";
   });
 }
 
