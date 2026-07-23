@@ -1,0 +1,251 @@
+openapi: 3.0.3
+info:
+  title: Co-op Browser Game Platform API Contract
+  version: 1.0.0
+  description: >
+    Public API contract for Next.js App Router endpoints, Supabase REST RPCs,
+    WebSocket Realtime channels, and postMessage Iframe Bridge powering the browser co-op game platform.
+paths:
+  /api/auth/shadow-register:
+    post:
+      summary: Convert anonymous user to persistent account using shadow email pattern
+      description: >
+        Takes username and password from client, generates user_<username>@internal.app.local,
+        updates user credentials in Supabase Auth, and updates public.profiles is_anonymous to false.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: AlexGamer
+                password:
+                  type: string
+                  format: password
+                  example: SecurePass123!
+      responses:
+        '200':
+          description: Account successfully converted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  user_id:
+                    type: string
+                    format: uuid
+                  username:
+                    type: string
+                  is_anonymous:
+                    type: boolean
+                    example: false
+        '400':
+          description: Username already taken or invalid parameters
+        '401':
+          description: Unauthorized session
+
+  /api/lobbies:
+    post:
+      summary: Create a new game lobby
+      description: Generates a new lobby record with unique invite code and assigns the requesting user as leader.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                game_id:
+                  type: string
+                  nullable: true
+                  example: quantum-maze
+      responses:
+        '201':
+          description: Lobby created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LobbyWithDetails'
+
+  /api/lobbies/join:
+    post:
+      summary: Join a lobby using invite code
+      description: Looks up a waiting lobby by invite code and adds the requesting user to lobby_members.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - invite_code
+              properties:
+                invite_code:
+                  type: string
+                  example: AB12CD
+      responses:
+        '200':
+          description: Successfully joined lobby
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LobbyWithDetails'
+        '404':
+          description: Invalid invite code or lobby not waiting
+
+  /api/lobbies/{id}/select-game:
+    patch:
+      summary: Update lobby selected game (Leader only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - game_id
+              properties:
+                game_id:
+                  type: string
+                  example: quantum-maze
+      responses:
+        '200':
+          description: Game updated successfully
+        '403':
+          description: Only lobby leader can change game
+
+  /api/lobbies/{id}/toggle-ready:
+    post:
+      summary: Toggle player ready status in lobby
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Readiness updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  is_ready:
+                    type: boolean
+
+components:
+  schemas:
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        avatar_url:
+          type: string
+          nullable: true
+        is_anonymous:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    Game:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        url_path:
+          type: string
+        min_players:
+          type: integer
+        max_players:
+          type: integer
+        is_active:
+          type: boolean
+
+    LobbyWithDetails:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        leader_id:
+          type: string
+          format: uuid
+        game_id:
+          type: string
+          nullable: true
+        invite_code:
+          type: string
+        status:
+          type: string
+          enum: [waiting, playing, finished]
+        leader:
+          $ref: '#/components/schemas/Profile'
+        members:
+          type: array
+          items:
+            type: object
+            properties:
+              user_id:
+                type: string
+                format: uuid
+              is_ready:
+                type: boolean
+              profile:
+                $ref: '#/components/schemas/Profile'
+
+    # Realtime Broadcast and PostMessage Messages
+    PostMessageGameToPlatform:
+      type: object
+      discriminator:
+        propertyName: action
+      properties:
+        type:
+          type: string
+          enum: [game_event]
+        action:
+          type: string
+          enum: [READY_TO_PLAY, BROADCAST_REQ, COMMIT_STATE, SESSION_END]
+        payload:
+          type: object
+
+    PostMessagePlatformToGame:
+      type: object
+      discriminator:
+        propertyName: action
+      properties:
+        type:
+          type: string
+          enum: [platform_event]
+        action:
+          type: string
+          enum: [INIT_SESSION, NETWORK_STATE, PEER_ACTION]
+        payload:
+          type: object
