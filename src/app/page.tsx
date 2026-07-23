@@ -293,13 +293,13 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           {/* Create Lobby Pane */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col justify-between space-y-6">
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col justify-between space-y-4 sm:space-y-6">
             <div className="space-y-2">
-              <h3 className="text-xl font-bold flex items-center gap-2">
-                <PlusCircle className="text-indigo-400 w-5 h-5" />
+              <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                <PlusCircle className="text-indigo-400 w-5 h-5 flex-shrink-0" />
                 Новая комната
               </h3>
-              <p className="text-sm text-zinc-400">
+              <p className="text-xs sm:text-sm text-zinc-400">
                 Создайте приватное или публичное лобби. Вы станете лидером, сможете выбирать игры и запускать их, когда все готовы.
               </p>
             </div>
@@ -307,7 +307,7 @@ export default function Home() {
             <button
               onClick={handleCreateLobby}
               disabled={authLoading || isCreating || isJoining}
-              className="w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-indigo-600/10 cursor-pointer disabled:cursor-not-allowed"
+              className="w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white font-semibold py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-all shadow-lg shadow-indigo-600/10 cursor-pointer disabled:cursor-not-allowed"
             >
               {isCreating ? (
                 <>
@@ -324,19 +324,19 @@ export default function Home() {
           </div>
 
           {/* Join Lobby Pane */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col justify-between space-y-6">
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col justify-between space-y-4 sm:space-y-6 overflow-hidden">
             <div className="space-y-2">
-              <h3 className="text-xl font-bold flex items-center gap-2">
-                <Users className="text-emerald-400 w-5 h-5" />
+              <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                <Users className="text-emerald-400 w-5 h-5 flex-shrink-0" />
                 Подключение
               </h3>
-              <p className="text-sm text-zinc-400">
+              <p className="text-xs sm:text-sm text-zinc-400">
                 У вас есть 6-значный код комнаты? Введите его ниже, чтобы войти в лобби ваших друзей.
               </p>
             </div>
 
-            <form onSubmit={handleJoinByCode} className="space-y-3">
-              <div className="flex gap-2">
+            <form onSubmit={handleJoinByCode} className="space-y-3 w-full">
+              <div className="flex gap-2 w-full items-center">
                 <input
                   type="text"
                   placeholder="SLAY42"
@@ -344,12 +344,12 @@ export default function Home() {
                   maxLength={6}
                   onChange={(e) => setInviteCodeInput(e.target.value.toUpperCase())}
                   disabled={authLoading || isCreating || isJoining}
-                  className="flex-1 bg-zinc-950 border border-zinc-800 focus:border-indigo-500 rounded-xl px-4 py-3 text-center uppercase tracking-widest font-mono text-xl text-white outline-none transition-colors placeholder:text-zinc-700"
+                  className="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 focus:border-indigo-500 rounded-xl px-2.5 sm:px-4 py-2.5 sm:py-3 text-center uppercase tracking-wider sm:tracking-widest font-mono text-base sm:text-xl text-white outline-none transition-colors placeholder:text-zinc-700"
                 />
                 <button
                   type="submit"
                   disabled={authLoading || isCreating || isJoining || inviteCodeInput.length !== 6}
-                  className="bg-emerald-600 hover:bg-emerald-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white font-semibold px-5 rounded-xl transition-all cursor-pointer disabled:cursor-not-allowed"
+                  className="flex-shrink-0 bg-emerald-600 hover:bg-emerald-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white font-semibold px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-base transition-all cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
                 >
                   {isJoining ? (
                     <Loader2 className="w-5 h-5 animate-spin" />

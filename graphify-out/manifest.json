@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "public/games/quantum-maze/game.js": {
-    "mtime": 1784821463.5487907,
-    "ast_hash": "a310dcd42a98f07049c5aac74b699086",
+    "mtime": 1784823870.201263,
+    "ast_hash": "85c53a851e85b703436824afa40fd040",
     "semantic_hash": ""
   },
   "public/games/synchronous-alchemy/game.js": {
@@ -65,13 +65,13 @@
     "semantic_hash": ""
   },
   "src/app/lobby/[id]/page.tsx": {
-    "mtime": 1784823406.7385995,
-    "ast_hash": "7d67954fbe0a767768aa25b73ab96fd3",
+    "mtime": 1784823823.6025205,
+    "ast_hash": "9de5727edf56a42e0ffa8e0c63746a25",
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1784823397.9683015,
-    "ast_hash": "77d1b4a99a2f9d226f0e310f5d826d1a",
+    "mtime": 1784823795.0489583,
+    "ast_hash": "a34a16f715de77c89e1e9501ea41a4fd",
     "semantic_hash": ""
   },
   "src/components/auth/AccountConversionModal.tsx": {
@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "src/components/layout/Navbar.tsx": {
-    "mtime": 1784821013.3955863,
-    "ast_hash": "b184405a0e8c305a6f3bcc4d7ffca3e4",
+    "mtime": 1784823769.8052511,
+    "ast_hash": "2a3e9b203f5a8a65647c1de12c49d291",
     "semantic_hash": ""
   },
   "src/middleware.ts": {
@@ -135,13 +135,13 @@
     "semantic_hash": ""
   },
   "test-results/.last-run.json": {
-    "mtime": 1784823659.053708,
-    "ast_hash": "af5089775be913189881d9b9e82f43d9",
+    "mtime": 1784824002.7313159,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
     "semantic_hash": ""
   },
   "tests/e2e-multiplayer.spec.ts": {
-    "mtime": 1784823184.968106,
-    "ast_hash": "974aa0726f288bc647d8f9d98ffc25de",
+    "mtime": 1784823963.1004257,
+    "ast_hash": "8c8e9db3a5a04fa07e6cef8da5b8bce6",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -175,28 +175,23 @@
     "semantic_hash": ""
   },
   "public/games/orbital-syndicate/index.html": {
-    "mtime": 1784821386.1953392,
-    "ast_hash": "e8b5cdd07f6263f0a01aef6c3ede5a40",
+    "mtime": 1784823886.294266,
+    "ast_hash": "625a7d2163261ac2a2bf5c2a7720943e",
     "semantic_hash": ""
   },
   "public/games/quantum-maze/index.html": {
-    "mtime": 1784821340.5730863,
-    "ast_hash": "b8c6733b0139a20dc5fbd65e94597a2a",
+    "mtime": 1784823846.2441778,
+    "ast_hash": "1ef39155b2db7b36a83d3b27d848448e",
     "semantic_hash": ""
   },
   "public/games/synchronous-alchemy/index.html": {
-    "mtime": 1784821370.3830473,
-    "ast_hash": "ad616edc9acc6313379aecd92bc54d06",
+    "mtime": 1784823893.5387821,
+    "ast_hash": "9f65be7ce47b2a2303c6507afd236d3f",
     "semantic_hash": ""
   },
   "spec.md": {
     "mtime": 1784821276.316809,
     "ast_hash": "e7bacc58fcd77683b6b6da6b62119ee2",
-    "semantic_hash": ""
-  },
-  "test-results/e2e-multiplayer-SLAY-Co-op-f26f0-mes-with-Visual-Screenshots-chromium/error-context.md": {
-    "mtime": 1784823658.8923314,
-    "ast_hash": "25e1635de008b80de1879bb79fe3fa49",
     "semantic_hash": ""
   },
   "public/file.svg": {
@@ -230,23 +225,43 @@
     "semantic_hash": ""
   },
   "tests/screenshots/01_host_lobby_created.png": {
-    "mtime": 1784823111.2928014,
-    "ast_hash": "b9e91f8d2d3e9c02e914707f20f9187a",
+    "mtime": 1784823977.433654,
+    "ast_hash": "83b573a1dad795a1da955862b47f9df1",
     "semantic_hash": ""
   },
   "tests/screenshots/02_player2_joined_lobby.png": {
-    "mtime": 1784823115.583622,
-    "ast_hash": "837fcb0abb3c48cd29811420510d7950",
+    "mtime": 1784823981.11167,
+    "ast_hash": "6ec1c1b8b6b4777509fe2a5f13ed1639",
     "semantic_hash": ""
   },
   "tests/screenshots/03_quantum_maze_host.png": {
-    "mtime": 1784823123.3148086,
-    "ast_hash": "484f7c280114f89e0c4d06839add82d3",
+    "mtime": 1784823986.3857234,
+    "ast_hash": "feae47b63513ea36c6cf26545c6c7670",
     "semantic_hash": ""
   },
   "tests/screenshots/04_quantum_maze_player2.png": {
-    "mtime": 1784823123.5693717,
-    "ast_hash": "1dc24e409dffe21f904e6e46d28448ef",
+    "mtime": 1784823986.516218,
+    "ast_hash": "a276e648e4e54acd6c4b5ca05faa8aee",
+    "semantic_hash": ""
+  },
+  "tests/screenshots/05_orbital_syndicate_host.png": {
+    "mtime": 1784823993.9589214,
+    "ast_hash": "c4bb11716adde792693da7fb7f936c32",
+    "semantic_hash": ""
+  },
+  "tests/screenshots/06_orbital_syndicate_player2.png": {
+    "mtime": 1784823994.097838,
+    "ast_hash": "1d9116c438a3f847ed694cd15827777f",
+    "semantic_hash": ""
+  },
+  "tests/screenshots/07_synchronous_alchemy_host.png": {
+    "mtime": 1784824001.9837136,
+    "ast_hash": "5adeffec94e81f247c1cddb6be515466",
+    "semantic_hash": ""
+  },
+  "tests/screenshots/08_synchronous_alchemy_player2.png": {
+    "mtime": 1784824002.4220848,
+    "ast_hash": "b00a3a821fe2725928dd39cc67e333bd",
     "semantic_hash": ""
   }
 }

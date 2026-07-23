@@ -22,7 +22,8 @@ test.describe('SLAY Co-op Platform Multi-Context Playwright E2E Tests', () => {
 
     // --- STEP 1: HOST CREATES LOBBY ---
     console.log('STEP 1: Host creating lobby...');
-    await hostPage.goto('http://localhost:3000');
+    const baseUrl = process.env.PLAYWRIGHT_TEST_BASE_URL || 'http://localhost:3000';
+    await hostPage.goto(baseUrl);
     const createBtn = hostPage.locator('button:has-text("Создать лобби")');
     await expect(createBtn).toBeVisible({ timeout: 10000 });
     await createBtn.click();

@@ -1,0 +1,20 @@
+{
+  "0": "game.js",
+  "1": "page.tsx",
+  "2": "compilerOptions",
+  "3": "types.ts",
+  "4": "game.js",
+  "5": "dependencies",
+  "6": "devDependencies",
+  "7": "game.js",
+  "8": "Architectural Specification: Co-op Browser Game Platform",
+  "9": "error-context.md",
+  "10": "README.md",
+  "11": "AGENTS.md",
+  "12": "eslint.config.mjs",
+  "13": "next.config.ts",
+  "14": "postcss.config.mjs",
+  "15": "CLAUDE.md",
+  "16": "playwright.config.ts",
+  "17": "e2e-multiplayer.spec.ts"
+}
