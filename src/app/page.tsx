@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -202,12 +203,11 @@ export default function Home() {
         .maybeSingle() as unknown as Promise<{ data: unknown | null }>);
 
       if (!existingMember) {
-        const insertMemberFn = supabase.from('lobby_members').insert as unknown as (obj: unknown) => Promise<{ error: Error | null }>;
-        const { error: joinError } = await insertMemberFn({
+        const { error: joinError } = await (supabase.from('lobby_members').insert({
           lobby_id: lobby.id,
           user_id: user.id,
           is_ready: false,
-        });
+        } as any) as any);
 
         if (joinError) throw joinError;
       }
@@ -246,12 +246,11 @@ export default function Home() {
         .maybeSingle() as unknown as Promise<{ data: unknown | null }>);
 
       if (!existingMember) {
-        const insertMemberFn = supabase.from('lobby_members').insert as unknown as (obj: unknown) => Promise<{ error: Error | null }>;
-        const { error: joinError } = await insertMemberFn({
+        const { error: joinError } = await (supabase.from('lobby_members').insert({
           lobby_id: lobbyId,
           user_id: user.id,
           is_ready: false,
-        });
+        } as any) as any);
 
         if (joinError) throw joinError;
       }
@@ -266,19 +265,19 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-950 text-white px-4 py-12 md:py-20 select-none">
-      <div className="max-w-4xl w-full space-y-12">
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-950 text-white px-3 sm:px-6 py-6 sm:py-12 md:py-20 select-none max-w-full overflow-x-hidden">
+      <div className="max-w-4xl w-full space-y-6 sm:space-y-12">
         
         {/* Hero Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-3 text-indigo-400 bg-indigo-500/10 px-4 py-2 rounded-full border border-indigo-500/20">
-            <Gamepad2 className="w-8 h-8 animate-pulse" />
-            <span className="font-bold tracking-wide uppercase text-sm">CO-OP PARTY PLATFORM</span>
+        <div className="text-center space-y-3 sm:space-y-4">
+          <div className="inline-flex items-center gap-2 sm:gap-3 text-indigo-400 bg-indigo-500/10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-indigo-500/20">
+            <Gamepad2 className="w-5 h-5 sm:w-8 sm:h-8 animate-pulse flex-shrink-0" />
+            <span className="font-bold tracking-wide uppercase text-xs sm:text-sm">CO-OP PARTY PLATFORM</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-400 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-400 tracking-tight">
             SLAY
           </h1>
-          <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto px-2">
             Играйте с друзьями мгновенно без обязательной регистрации. Создавайте лобби, делитесь кодом и погружайтесь в совместные космические приключения.
           </p>
         </div>

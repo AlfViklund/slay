@@ -190,6 +190,48 @@ window.addEventListener('keyup', (e) => {
   }
 });
 
+// Mobile D-Pad Touch Controls Setup
+function setupMobileControls() {
+  const btnUp = document.getElementById('btn-up');
+  const btnDown = document.getElementById('btn-down');
+  const btnLeft = document.getElementById('btn-left');
+  const btnRight = document.getElementById('btn-right');
+
+  if (!btnUp) return;
+
+  const bindTouch = (btn, codeName) => {
+    btn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      keys[codeName] = true;
+      handleKeyChange();
+    });
+    btn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      keys[codeName] = false;
+      handleKeyChange();
+    });
+    btn.addEventListener('mousedown', () => {
+      keys[codeName] = true;
+      handleKeyChange();
+    });
+    btn.addEventListener('mouseup', () => {
+      keys[codeName] = false;
+      handleKeyChange();
+    });
+  };
+
+  bindTouch(btnUp, 'ArrowUp');
+  bindTouch(btnDown, 'ArrowDown');
+  bindTouch(btnLeft, 'ArrowLeft');
+  bindTouch(btnRight, 'ArrowRight');
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupMobileControls);
+} else {
+  setupMobileControls();
+}
+
 let lastDx = 0;
 let lastDy = 0;
 

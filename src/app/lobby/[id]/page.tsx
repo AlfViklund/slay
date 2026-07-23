@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import React, { use, useEffect, useState, useRef } from 'react';
@@ -320,12 +321,11 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
         const isMember = currentLobby.members.some((m) => m.user_id === user.id);
         if (!isMember && currentLobby.status === 'waiting') {
           try {
-            const insertMemberFn = supabase.from('lobby_members').insert as unknown as (obj: Record<string, unknown>) => Promise<{ error: Error | null }>;
-            await insertMemberFn({
+            await (supabase.from('lobby_members').insert({
               lobby_id: currentLobby.id,
               user_id: user.id,
               is_ready: false,
-            });
+            } as any) as any);
             // Refetch members after join
             await fetchLobbyDetails(currentLobby.id);
           } catch (joinErr) {
@@ -454,8 +454,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
     setIsUpdatingGame(true);
 
     try {
-      const updateFn = supabase.from('lobbies').update as unknown as (data: Record<string, unknown>) => { eq: (col: string, val: string) => Promise<{ error: Error | null }> };
-      const { error: updateErr } = await updateFn({ game_id: gameId }).eq('id', lobby.id);
+      const { error: updateErr } = await (supabase.from('lobbies') as any).update({ game_id: gameId }).eq('id', lobby.id);
 
       if (updateErr) throw updateErr;
 
@@ -478,8 +477,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
     const newReadyState = !currentMember.is_ready;
 
     try {
-      const updateFn = supabase.from('lobby_members').update as unknown as (data: Record<string, unknown>) => { eq: (col: string, val: string) => { eq: (col2: string, val2: string) => Promise<{ error: Error | null }> } };
-      const { error: readyErr } = await updateFn({ is_ready: newReadyState }).eq('lobby_id', lobby.id).eq('user_id', user.id);
+      const { error: readyErr } = await (supabase.from('lobby_members') as any).update({ is_ready: newReadyState }).eq('lobby_id', lobby.id).eq('user_id', user.id);
 
       if (readyErr) throw readyErr;
 
@@ -507,8 +505,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
     setIsStartingGame(true);
     const updatedLobby: LobbyDetail = { ...lobby, status: 'playing' };
     try {
-      const updateFn = supabase.from('lobbies').update as unknown as (data: Record<string, unknown>) => { eq: (col: string, val: string) => Promise<{ error: Error | null }> };
-      await updateFn({ status: 'playing' }).eq('id', lobby.id);
+      await (supabase.from('lobbies') as any).update({ status: 'playing' }).eq('id', lobby.id);
     } catch (err: unknown) {
       console.warn('Backend offline, updating lobby status locally:', err);
     } finally {
@@ -535,8 +532,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
     }
 
     try {
-      const deleteFn = supabase.from('lobby_members').delete as unknown as () => { eq: (col: string, val: string) => { eq: (col2: string, val2: string) => Promise<{ error: Error | null }> } };
-      await deleteFn().eq('lobby_id', lobby.id).eq('user_id', user.id);
+      await (supabase.from('lobby_members') as any).delete().eq('lobby_id', lobby.id).eq('user_id', user.id);
     } catch (err: unknown) {
       console.error('Error leaving lobby:', err);
     } finally {
@@ -548,8 +544,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
   const handleKickMember = async (targetUserId: string) => {
     if (!lobby || !user || lobby.leader_id !== user.id) return;
     try {
-      const deleteFn = supabase.from('lobby_members').delete as unknown as () => { eq: (col: string, val: string) => { eq: (col2: string, val2: string) => Promise<{ error: Error | null }> } };
-      await deleteFn().eq('lobby_id', lobby.id).eq('user_id', targetUserId);
+      await (supabase.from('lobby_members') as any).delete().eq('lobby_id', lobby.id).eq('user_id', targetUserId);
 
       setLobby((prev) => {
         if (!prev) return null;
@@ -625,8 +620,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
 
     const handleSessionEnd = async () => {
       try {
-        const updateFn = supabase.from('lobbies').update as unknown as (data: Record<string, unknown>) => { eq: (col: string, val: string) => Promise<{ error: Error | null }> };
-        const { error: endErr } = await updateFn({ status: 'waiting' }).eq('id', lobby.id);
+        const { error: endErr } = await (supabase.from('lobbies') as any).update({ status: 'waiting' }).eq('id', lobby.id);
         if (endErr) throw endErr;
         setLobby((prev) => (prev ? { ...prev, status: 'waiting' } : null));
       } catch (err) {
@@ -680,26 +674,26 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
   }
 
   return (
-    <div className="flex flex-col flex-1 bg-zinc-950 text-white min-h-screen">
+    <div className="flex flex-col flex-1 bg-zinc-950 text-white min-h-screen max-w-full overflow-x-hidden">
       {/* Top Header / Breadcrumb */}
-      <div className="border-b border-zinc-800 bg-zinc-900/50 px-4 py-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+      <div className="border-b border-zinc-800 bg-zinc-900/50 px-3 py-3 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={handleLeaveLobby}
-              className="p-2 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-xl transition-colors cursor-pointer flex-shrink-0"
               title="Покинуть лобби"
             >
-              <LogOut className="w-5 h-5" />
+              <LogOut className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-white tracking-tight">Лобби Комната</h1>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-semibold uppercase tracking-wider">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">Лобби Комната</h1>
+                <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-semibold uppercase tracking-wider flex-shrink-0">
                   {lobby.status === 'waiting' ? 'В ожидании' : lobby.status === 'playing' ? 'В игре' : 'Завершено'}
                 </span>
               </div>
-              <p className="text-xs text-zinc-400">
+              <p className="text-[10px] sm:text-xs text-zinc-400">
                 Создано {new Date(lobby.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </p>
             </div>
@@ -708,31 +702,31 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
           {/* Room Invite Actions */}
           <div className="flex items-center gap-2 w-full sm:w-auto">
             {/* Invite Code Badge */}
-            <div className="flex items-center bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 font-mono text-sm">
-              <span className="text-zinc-500 mr-2 text-xs font-sans">Код:</span>
+            <div className="flex-1 sm:flex-none flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 font-mono text-xs sm:text-sm">
+              <span className="text-zinc-500 mr-2 text-[10px] sm:text-xs font-sans">Код:</span>
               <span className="font-bold text-indigo-300 tracking-wider">{lobby.invite_code}</span>
               <button
                 onClick={copyInviteCode}
-                className="ml-3 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                className="ml-2 text-zinc-400 hover:text-white transition-colors cursor-pointer p-1"
                 title="Копировать код"
               >
-                {copiedCode ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
 
             {/* Share Link Button */}
             <button
               onClick={copyInviteLink}
-              className="inline-flex items-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-700 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold border border-zinc-700 transition-all cursor-pointer flex-shrink-0"
             >
               {copiedLink ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald-400" />
-                  <span>Ссылка скопирована</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="hidden xs:inline">Скопировано</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="w-4 h-4" />
+                  <Share2 className="w-3.5 h-3.5" />
                   <span>Поделиться</span>
                 </>
               )}
@@ -742,7 +736,7 @@ export default function LobbyPage({ params }: { params: Promise<{ id: string }> 
       </div>
 
       {/* Main Grid: Game Selection & Player Presence */}
-      <div className="max-w-7xl w-full mx-auto p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1">
+      <div className="max-w-7xl w-full mx-auto p-3 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8 flex-1">
         
         {/* Left Section (2 cols): Game Selection & Launch Control */}
         <div className="lg:col-span-2 space-y-6">

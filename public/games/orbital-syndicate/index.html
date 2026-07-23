@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Orbital Syndicate - Role Complementarity Simulator</title>
   <script src="/coop-sdk.js"></script>
   <style>
@@ -21,32 +21,22 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Courier New', Courier, monospace, system-ui;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
     }
 
-    body {
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
       background-color: var(--bg-color);
       color: var(--text-color);
-      padding: 15px;
-      overflow-x: hidden;
+      padding: 8px;
       user-select: none;
+      -webkit-user-select: none;
     }
 
     h1, h2, h3 {
       text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    /* Sci-Fi Screen scanline effect */
-    body::before {
-      content: " ";
-      display: block;
-      position: fixed;
-      top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-      z-index: 100;
-      background-size: 100% 4px, 6px 100%;
-      pointer-events: none;
+      letter-spacing: 1px;
     }
 
     /* Layout */
@@ -55,586 +45,340 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 12px;
+      width: 100%;
     }
 
     header {
       background: var(--panel-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 15px;
+      padding: 12px;
       box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
-      position: relative;
     }
 
-    header::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--accent-blue), transparent);
-    }
-
-    .header-row {
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .game-title {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: var(--accent-blue);
-      text-shadow: 0 0 5px rgba(0, 210, 255, 0.5);
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
     }
 
-    .timer-container {
+    .status-card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border-color);
+      padding: 8px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .status-card .title {
+      font-size: 0.7rem;
+      color: #7a8b9e;
+      text-transform: uppercase;
+    }
+
+    .status-card .value {
       font-size: 1.1rem;
       font-weight: bold;
-      background: rgba(0, 0, 0, 0.4);
-      padding: 5px 12px;
-      border: 1px dashed var(--accent-yellow);
-      color: var(--accent-yellow);
+      margin-top: 2px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #1c2636;
       border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
     }
 
-    .status-bars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      width: 100%;
+      transition: width 0.3s ease;
     }
 
-    @media (max-width: 600px) {
-      .status-bars {
-        grid-template-columns: 1fr;
-      }
-    }
+    .progress-bar-fill.health { background: var(--accent-green); }
+    .progress-bar-fill.power { background: var(--accent-yellow); }
 
-    .status-bar-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .bar-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
+    .role-banner {
+      background: #0d131d;
+      border-left: 4px solid var(--accent-blue);
+      padding: 8px 12px;
+      font-size: 0.85rem;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .bar-outer {
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid var(--border-color);
-      height: 18px;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .bar-inner {
-      height: 100%;
-      width: 100%;
-      transition: width 0.3s ease, background-color 0.5s ease;
-    }
-
-    .bg-health {
-      background-color: var(--accent-green);
-      box-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
-    }
-
-    .bg-power {
-      background-color: var(--accent-blue);
-      box-shadow: 0 0 8px rgba(0, 210, 255, 0.4);
-    }
-
-    /* Role Banner */
     .role-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 4px;
+      background: rgba(0, 210, 255, 0.15);
+      color: var(--accent-blue);
+      padding: 3px 8px;
+      border-radius: 3px;
       font-weight: bold;
       font-size: 0.8rem;
-      text-transform: uppercase;
-      margin-top: 5px;
     }
 
-    /* Main Console Area */
-    .console-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
+    /* Panels Container */
+    .panels-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .panel {
       background: var(--panel-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 15px;
-      position: relative;
-      display: none; /* Controlled by role script */
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .panel.active {
-      display: block;
-    }
-
-    .panel h2 {
-      font-size: 1.1rem;
-      margin-bottom: 15px;
+    .panel-header {
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 8px;
-      color: var(--accent-blue);
+      padding-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    /* Panel Content Specifics */
-    /* Navigator / Radar */
-    .radar-wrapper {
+    .panel-title {
+      font-size: 1rem;
+      color: var(--accent-blue);
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 15px;
+      gap: 6px;
     }
 
-    .radar-svg-container {
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle, rgba(19, 26, 38, 0.2) 0%, rgba(10, 14, 23, 0.8) 100%);
-      border: 2px solid var(--accent-blue);
+    /* Controls Grid */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .btn {
+      background: #1a2332;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      background: var(--border-color);
+    }
+
+    .btn-primary {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-danger {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .btn-warning {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    /* Radar / SVG Container */
+    .radar-box {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      background: #080c14;
+      border: 1px solid var(--border-color);
       border-radius: 50%;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
     }
 
+    .radar-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Thruster D-Pad */
     .thruster-controls {
       display: grid;
-      grid-template-areas: 
-        ".    up    ."
-        "left center right"
-        ".    down  .";
-      gap: 10px;
-      width: 180px;
-    }
-
-    .thrust-btn {
-      background: rgba(0, 210, 255, 0.1);
-      border: 1px solid var(--accent-blue);
-      color: var(--accent-blue);
-      padding: 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: all 0.2s ease;
-    }
-
-    .thrust-btn:hover {
-      background: var(--accent-blue);
-      color: #000;
-      box-shadow: 0 0 10px var(--accent-blue);
-    }
-
-    .thrust-btn:active {
-      transform: scale(0.95);
-    }
-
-    .thrust-center {
-      grid-area: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      border-color: var(--border-color);
-      color: var(--text-color);
-      background: transparent;
-      cursor: default;
-    }
-
-    /* Reactor Engineer Controls */
-    .power-grid-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .distribution-panel {
-      background: rgba(0,0,0,0.3);
-      padding: 15px;
-      border-radius: 6px;
-      border: 1px dashed var(--border-color);
-    }
-
-    .slider-container {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 15px 0;
-    }
-
-    .power-slider {
-      -webkit-appearance: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 240px;
+      margin: 0 auto;
       width: 100%;
-      height: 10px;
-      background: #000;
-      outline: none;
-      border-radius: 5px;
-      border: 1px solid var(--border-color);
     }
 
-    .power-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent-blue);
-      cursor: pointer;
-      box-shadow: 0 0 8px var(--accent-blue);
-    }
-
-    .power-values {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    .charge-btn {
-      background: rgba(57, 255, 14, 0.1);
-      border: 1px solid var(--accent-green);
-      color: var(--accent-green);
-      padding: 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: all 0.2s ease;
-    }
-
-    .charge-btn:hover {
-      background: var(--accent-green);
-      color: #000;
-      box-shadow: 0 0 12px var(--accent-green);
-    }
-
-    .charge-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Drone Operator Controls */
-    .drone-grid-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .sector-meter-box {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .sector-item {
-      background: rgba(0,0,0,0.3);
-      padding: 10px;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-    }
-
-    .drones-control-box {
-      display: flex;
-      gap: 15px;
-    }
-
-    .drone-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: all 0.2s ease;
-      background: rgba(255, 184, 0, 0.1);
-      border: 1px solid var(--accent-yellow);
-      color: var(--accent-yellow);
-    }
-
-    .drone-btn.active {
-      background: var(--accent-yellow);
-      color: #000;
-      box-shadow: 0 0 10px var(--accent-yellow);
-    }
-
-    /* Lobby State Info / Messages */
-    .log-panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 15px;
-      font-size: 0.75rem;
-      max-height: 120px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-
-    .log-entry {
-      margin-bottom: 4px;
-      border-left: 2px solid var(--border-color);
-      padding-left: 6px;
-    }
-
-    .log-entry.info { border-color: var(--accent-blue); }
-    .log-entry.warn { border-color: var(--accent-yellow); color: var(--accent-yellow); }
-    .log-entry.danger { border-color: var(--accent-red); color: var(--accent-red); }
-    .log-entry.success { border-color: var(--accent-green); color: var(--accent-green); }
-
-    /* Screen overlays (Game Start / End Screens) */
-    .screen-overlay {
+    /* Game Over Modal */
+    #overlay-modal {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(10, 14, 23, 0.95);
-      z-index: 50;
-      display: flex;
+      background: rgba(5, 8, 14, 0.95);
+      z-index: 999;
+      display: none;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      gap: 20px;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .screen-title {
-      font-size: 2.2rem;
-      text-shadow: 0 0 10px var(--accent-blue);
-      margin-bottom: 10px;
-    }
-
-    .screen-subtitle {
-      color: var(--accent-blue);
-      max-width: 500px;
-      line-height: 1.5;
-    }
-
-    .overlay-btn {
-      background: var(--accent-blue);
-      color: #000;
-      border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: bold;
-      border-radius: 6px;
-      cursor: pointer;
-      text-transform: uppercase;
-      box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
-      transition: all 0.2s ease;
-    }
-
-    .overlay-btn:hover {
-      background: #fff;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
-      transform: translateY(-2px);
-    }
-
-    /* Debug Role Selector (Only when offline/debug) */
-    .debug-roles-selector {
-      margin-top: 10px;
-      display: flex;
       justify-content: center;
-      gap: 10px;
-      font-size: 0.8rem;
+      padding: 20px;
+      text-align: center;
     }
 
-    .debug-role-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-color);
-      padding: 4px 10px;
-      border-radius: 4px;
-      cursor: pointer;
+    #overlay-modal.active {
+      display: flex;
     }
 
-    .debug-role-btn.active {
-      border-color: var(--accent-yellow);
-      color: var(--accent-yellow);
+    @media (min-width: 768px) {
+      .panels-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
   </style>
 </head>
 <body>
-
   <div class="dashboard">
-    <!-- Header -->
     <header>
-      <div class="header-row">
-        <span class="game-title">Орбитальный Синдикат</span>
-        <div class="timer-container" id="timer">T-MINUS: 60s</div>
-      </div>
-      
-      <div class="status-bars">
-        <div class="status-bar-wrapper">
-          <div class="bar-label">
-            <span>Прочность Станции</span>
-            <span id="health-value">100%</span>
-          </div>
-          <div class="bar-outer">
-            <div id="health-bar" class="bar-inner bg-health" style="width: 100%"></div>
-          </div>
-        </div>
-
-        <div class="status-bar-wrapper">
-          <div class="bar-label">
-            <span>Мощность Реактора</span>
-            <span id="power-value">100%</span>
-          </div>
-          <div class="bar-outer">
-            <div id="power-bar" class="bar-inner bg-power" style="width: 100%"></div>
-          </div>
-        </div>
+      <div class="header-top">
+        <h1>Orbital Syndicate</h1>
+        <div id="connection-status" style="font-size: 0.75rem; color: #7a8b9e;">СИНХРОНИЗАЦИЯ С СИНДИКАТОМ...</div>
       </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-        <div id="player-role-badge" class="role-badge" style="background: var(--border-color);">Ожидание сессии...</div>
-        <div id="role-extra-info" style="font-size: 0.75rem; color: #8a96a8;"></div>
+      <div class="status-bar">
+        <div class="status-card">
+          <div class="title">Прочность Станции</div>
+          <div class="value" id="val-health" style="color: var(--accent-green);">100%</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill health" id="bar-health"></div></div>
+        </div>
+
+        <div class="status-card">
+          <div class="title">Энергия Реактора</div>
+          <div class="value" id="val-power" style="color: var(--accent-yellow);">100%</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill power" id="bar-power"></div></div>
+        </div>
+
+        <div class="status-card">
+          <div class="title">До Эвакуации</div>
+          <div class="value" id="val-timer" style="color: var(--accent-blue);">60s</div>
+        </div>
       </div>
     </header>
 
-    <!-- Main Grid -->
-    <div class="console-grid">
+    <div class="role-banner">
+      <div>ВАША РОЛЬ: <span class="role-badge" id="role-title">ОПРЕДЕЛЕНИЕ...</span></div>
+      <div id="role-desc" style="color: #94a3b8;">Ожидание распределения обязанностей от капитана.</div>
+    </div>
 
-      <!-- Navigator Panel -->
+    <!-- Active Interactive Role Panels -->
+    <div class="panels-container">
+      
+      <!-- Panel 1: Navigator -->
       <div class="panel" id="panel-navigator">
-        <h2>Навигационный Мостик <span style="font-size: 0.75rem; color: var(--accent-blue)">[РОЛЬ: НАВИГАТОР]</span></h2>
-        <div class="radar-wrapper">
-          <div class="radar-svg-container">
-            <svg id="radar-svg" width="250" height="250" viewBox="0 0 250 250">
-              <!-- Radial Lines -->
-              <circle cx="125" cy="125" r="115" stroke="#223147" stroke-width="1" fill="none" />
-              <circle cx="125" cy="125" r="80" stroke="#223147" stroke-width="1" stroke-dasharray="4" fill="none" />
-              <circle cx="125" cy="125" r="45" stroke="#223147" stroke-width="1" fill="none" />
-              <line x1="125" y1="10" x2="125" y2="240" stroke="#223147" stroke-width="1" />
-              <line x1="10" y1="125" x2="240" y2="125" stroke="#223147" stroke-width="1" />
-              
-              <!-- Station Center Dot -->
-              <circle cx="125" cy="125" r="6" fill="#00d2ff" />
-              <!-- Shield Sector indicator -->
-              <path id="shield-arc" d="" fill="none" stroke="rgba(0, 210, 255, 0.4)" stroke-width="6" />
-              <!-- Thruster/Engine thrust angle visualizer -->
-              <line id="thruster-nozzle" x1="125" y1="125" x2="125" y2="125" stroke="#ffb800" stroke-width="3" stroke-linecap="round" />
-              
-              <!-- Group for active Threats -->
-              <g id="threats-group"></g>
-            </svg>
-          </div>
+        <div class="panel-header">
+          <div class="panel-title">📡 Навигатор</div>
+          <span style="font-size: 0.7rem; color: #7a8b9e;">Управление маневрами</span>
+        </div>
+        <div class="radar-box">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#1c2838" stroke-width="1"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#1c2838" stroke-width="1"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#1c2838" stroke-width="1"/>
+            <line x1="100" y1="10" x2="100" y2="190" stroke="#1c2838" stroke-width="1"/>
+            <line x1="10" y1="100" x2="190" y2="100" stroke="#1c2838" stroke-width="1"/>
+            
+            <!-- Ship -->
+            <polygon points="100,92 106,106 100,102 94,106" fill="#00d2ff"/>
+            
+            <!-- Threats dynamic group -->
+            <g id="radar-threats"></g>
+          </svg>
+        </div>
+        <div class="thruster-controls">
+          <div></div>
+          <button class="btn btn-primary" id="btn-thrust-n">▲ СЕВЕР</button>
+          <div></div>
+          <button class="btn btn-primary" id="btn-thrust-w">◄ ЗАПАД</button>
 
-          <div style="font-size: 0.8rem; text-align: center; color: #8a96a8;">
-            Направляйте маневровые маршевые двигатели для уклонения:
-          </div>
-
-          <div class="thruster-controls">
-            <button class="thrust-btn" id="thrust-up" style="grid-area: up;">↑ ВВЕРХ</button>
-            <button class="thrust-btn" id="thrust-left" style="grid-area: left;">← ЛЕВО</button>
-            <div class="thrust-center">ТЯГА</div>
-            <button class="thrust-btn" id="thrust-right" style="grid-area: right;">ПРАВО →</button>
-            <button class="thrust-btn" id="thrust-down" style="grid-area: down;">↓ ВНИЗ</button>
-          </div>
+          <button class="btn btn-primary" id="btn-thrust-s">▼ ЮГ</button>
+          <button class="btn btn-primary" id="btn-thrust-e">ВОСТОК ►</button>
         </div>
       </div>
 
-      <!-- Reactor Engineer Panel -->
+      <!-- Panel 2: Reactor Engineer -->
       <div class="panel" id="panel-engineer">
-        <h2>Инженерный Отсек <span style="font-size: 0.75rem; color: var(--accent-blue)">[РОЛЬ: ИНЖЕНЕР]</span></h2>
-        <div class="power-grid-wrapper">
-          <div class="distribution-panel">
-            <div style="font-size: 0.9rem; margin-bottom: 5px; font-weight: bold;">Распределение Мощности Реактора:</div>
-            <div style="font-size: 0.75rem; color: #8a96a8; margin-bottom: 15px;">
-              Балансируйте питание щитов для защиты от ударов астероидов и двигателей для облегчения маневров навигатора.
+        <div class="panel-header">
+          <div class="panel-title">⚡ Инженер Реактора</div>
+          <span style="font-size: 0.7rem; color: #7a8b9e;">Баланс энергии</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;">
+              <span>Распределение Щиты / Двигатели</span>
+              <span id="power-ratio-val" style="color: var(--accent-yellow);">50 / 50</span>
             </div>
-
-            <div class="slider-container">
-              <input type="range" min="0" max="100" value="50" class="power-slider" id="shields-slider">
-            </div>
-
-            <div class="power-values">
-              <span style="color: var(--accent-blue)">ЩИТЫ (SHIELDS): <span id="val-shields">50</span>%</span>
-              <span style="color: var(--accent-yellow)">ДВИГАТЕЛИ (ENGINES): <span id="val-engines">50</span>%</span>
-            </div>
+            <input type="range" id="slider-power" min="0" max="100" value="50" style="width: 100%; accent-color: var(--accent-yellow); cursor: pointer;">
           </div>
-
-          <button class="charge-btn" id="recharge-btn">Восстановить Питание Ядра</button>
+          <button class="btn btn-warning" id="btn-recharge" style="padding: 14px;">
+            ⚡ НАКАЧАТЬ ЯДРО РЕАКТОРА (+15%)
+          </button>
+          <div style="font-size: 0.75rem; color: #7a8b9e; text-align: center;">
+            Частые клики накачивают энергию, но нагревают систему.
+          </div>
         </div>
       </div>
 
-      <!-- Drone Operator Panel -->
+      <!-- Panel 3: Drone Operator -->
       <div class="panel" id="panel-operator">
-        <h2>Модуль Управления Дронами <span style="font-size: 0.75rem; color: var(--accent-blue)">[РОЛЬ: ОПЕРАТОР ДРОНОВ]</span></h2>
-        <div class="drone-grid-wrapper">
-          
-          <div class="sector-meter-box">
-            <div class="sector-item">
-              <div style="font-size: 0.7rem; color: #8a96a8;">СЕКТОР АЛЬФА</div>
-              <div style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;" id="s-alpha">100%</div>
-            </div>
-            <div class="sector-item">
-              <div style="font-size: 0.7rem; color: #8a96a8;">СЕКТОР БЕТА</div>
-              <div style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;" id="s-beta">100%</div>
-            </div>
-            <div class="sector-item">
-              <div style="font-size: 0.7rem; color: #8a96a8;">СЕКТОР ГАММА</div>
-              <div style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;" id="s-gamma">100%</div>
-            </div>
-            <div class="sector-item">
-              <div style="font-size: 0.7rem; color: #8a96a8;">СЕКТОР ДЕЛЬТА</div>
-              <div style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;" id="s-delta">100%</div>
-            </div>
+        <div class="panel-header">
+          <div class="panel-title">🛠 Оператор Дронов</div>
+          <span style="font-size: 0.7rem; color: #7a8b9e;">Ремонт обшивки</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px;">
+          <div style="font-size: 0.8rem;">Повреждённые секторы:</div>
+          <div id="damage-sectors-list" style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="font-size: 0.75rem; color: var(--accent-green);">Сектора в норме.</div>
           </div>
-
-          <div style="font-size: 0.75rem; color: #8a96a8; margin: 5px 0;">
-            Ремонтные дроны восстанавливают общую целостность обшивки, но потребляют энергию реактора (1.5%/с каждый).
-          </div>
-
-          <div class="drones-control-box">
-            <button class="drone-btn" id="drone-1-btn">Дрон АЛЬФА [ВЫКЛ]</button>
-            <button class="drone-btn" id="drone-2-btn">Дрон БЕТА [ВЫКЛ]</button>
-          </div>
-
+          <button class="btn btn-primary" id="btn-deploy-drones" style="margin-top: 8px;">
+            🤖 ЗАПУСТИТЬ РЕМОНТНЫХ ДРОНОВ
+          </button>
         </div>
       </div>
 
     </div>
-
-    <!-- Logs Panel -->
-    <div class="log-panel" id="log-box">
-      <div class="log-entry info">Бортовой компьютер инициализирован. Ожидание подключения экипажа...</div>
-    </div>
-
-    <!-- Debug Panel Choose Role -->
-    <div class="debug-roles-selector" id="debug-role-selector" style="display: none;">
-      <span>Отладка ролей:</span>
-      <button class="debug-role-btn" data-role="navigator">Навигатор</button>
-      <button class="debug-role-btn" data-role="engineer">Инженер</button>
-      <button class="debug-role-btn" data-role="operator">Оператор Дронов</button>
-      <button class="debug-role-btn" data-role="all">Все Панели</button>
-    </div>
   </div>
 
-  <!-- Intro Screen Overlay -->
-  <div class="screen-overlay" id="intro-screen">
-    <h1 class="screen-title" style="color: var(--accent-blue)">Орбитальный Синдикат</h1>
-    <p class="screen-subtitle">
-      Командный симулятор выживания космической станции. Распределяйте роли, управляйте системами питания щитов и двигателей, уклоняйтесь от метеоритных потоков и ремонтируйте повреждения обшивки.
-    </p>
-    <button class="overlay-btn" id="start-ready-btn">Статус: Готов к полету</button>
-  </div>
-
-  <!-- End Game Screen Overlay -->
-  <div class="screen-overlay" id="end-screen" style="display: none;">
-    <h1 class="screen-title" id="end-title">МИССИЯ ЗАВЕРШЕНА</h1>
-    <p class="screen-subtitle" id="end-message"></p>
-    <div style="font-size: 1.2rem; color: var(--accent-yellow);" id="end-score">Итоговые очки: 0</div>
-    <div style="font-size: 0.8rem; color: #8a96a8; margin-top: 10px;">Ожидание сброса лобби или лидера...</div>
+  <!-- End Game Modal -->
+  <div id="overlay-modal">
+    <h2 id="modal-title" style="font-size: 1.8rem; margin-bottom: 10px; color: var(--accent-blue);">ЭВАКУАЦИЯ УСПЕШНА</h2>
+    <p id="modal-desc" style="color: #94a3b8; margin-bottom: 20px; max-w: 400px;">Станция выдержала шторм благодаря слаженной работе всей команды!</p>
+    <button class="btn btn-primary" id="btn-close-session" style="padding: 12px 24px;">ВЕРНУТЬСЯ В ЛОББИ</button>
   </div>
 
   <script src="game.js"></script>

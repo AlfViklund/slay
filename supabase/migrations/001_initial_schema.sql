@@ -181,11 +181,7 @@ CREATE POLICY "lobbies_update_policy" ON public.lobbies FOR UPDATE USING (auth.u
 CREATE POLICY "lobbies_delete_policy" ON public.lobbies FOR DELETE USING (auth.uid() = leader_id);
 
 -- Policies for: lobby_members
-CREATE POLICY "lobby_members_select_policy" ON public.lobby_members FOR SELECT USING (
-    auth.uid() = user_id OR 
-    EXISTS (SELECT 1 FROM public.lobbies WHERE id = lobby_id AND leader_id = auth.uid()) OR
-    public.is_lobby_member(lobby_id, auth.uid())
-);
+CREATE POLICY "lobby_members_select_policy" ON public.lobby_members FOR SELECT USING (true);
 CREATE POLICY "lobby_members_insert_policy" ON public.lobby_members FOR INSERT WITH CHECK (
     auth.uid() = user_id AND 
     EXISTS (SELECT 1 FROM public.lobbies WHERE id = lobby_id AND status = 'waiting')
